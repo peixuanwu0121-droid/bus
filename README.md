@@ -18,7 +18,9 @@
 └── public/
     ├── app.js
     ├── index.html
-    └── styles.css
+    ├── styles.css
+    └── images/
+        └── official-route-map.png
 ```
 
 ## 本機執行
@@ -39,18 +41,23 @@ npm start
 - `GET /api/stops`：取得站點資料；目前座標尚未由校方核定，前端提供地名地圖搜尋連結。
 - `GET /api/search?from=八甲校區&to=二坪山校區&dayType=class_day`：依出發地、目的地及日期情境篩選路線。
 - `POST /api/assistant`：JSON body `{ "message": "八甲去二坪山怎麼搭？" }`，提供校園交通問答。
+- `GET /api/assistant/status`：檢查伺服器是否讀到 AI 金鑰，不會回傳金鑰內容。
 
 日期情境值：`class_day`、`holiday`、`makeup_workday`、`return_day`。
 
 ## 資料維護
 
-路線設定位於 `src/data/routes.js`，站點設定位於 `src/data/stops.js`。目前資料依使用者訪談整理，`timetable` 留空；畫面會說明尚未載入核實時刻表。地圖使用 Google Maps 地名搜尋，未提供精確站牌座標。正式上線前，請依學校與苗栗客運公告核對路線方向、每日營運類型、站序、上下車限制、站牌座標和收休日規則。
+路線設定位於 `src/data/routes.js`，實際班次位於 `src/data/schedules.js`，站點設定位於 `src/data/stops.js`。班次依使用者提供的 115 學年度第 1 學期八甲、二坪山、苗栗火車站時刻表，以及 5815 乘車資訊整理；頁面會在結果卡片標示來源。官方路線圖中理工一館、電資學院為只能下車站點；八甲校內招呼站間不提供短程上下車。站點導引可展開官方路線圖，也可用 Google Maps 地名搜尋；目前沒有校方核定座標。
+
+時刻表適用學期與臨時異動仍應由維護者確認；使用者出發前應查看最新公告。收休日加班車限假期最後一日，若逢補班、補課週或單一休假日則停駛。
 
 ### 智慧推薦、提醒與 AI 助手
 
 - 推薦依目的地、行駛方向及日期情境篩選與排序。由於目前沒有可驗證的班次時間或即時到站資料，結果不宣稱最快、最早或即將到站。
 - 搭車提醒由瀏覽器計時，使用者需授權通知並保持頁面開啟；它不是背景推播，也不會自動連動班車時間。
-- 未設定 `OPENAI_API_KEY` 時，問答 API 使用內建校園交通知識回覆。若要啟用 OpenAI 相容的 Chat Completions API，在 Render 環境變數設定 `OPENAI_API_KEY`，可選擇設定 `OPENAI_MODEL` 與 `OPENAI_API_URL`。不要將金鑰放在前端或提交到 GitHub。AI 回答仍應以官方公告核對班次。
+- 未設定 `OPENAI_API_KEY` 時，問答 API 使用內建校園交通知識回覆，聊天畫面會顯示備援原因。若要啟用 OpenAI 相容的 Chat Completions API，在 Render 環境變數設定 `OPENAI_API_KEY`，可選擇設定 `OPENAI_MODEL` 與 `OPENAI_API_URL`。不要將金鑰放在前端或提交到 GitHub。AI 回答仍應以官方公告核對班次。
+
+若問答仍沒有 AI 回覆，開啟部署網址的 `/api/assistant/status` 確認 `configured` 是否為 `true`；再查看 Render Logs 中的 `AI provider HTTP` 訊息。常見原因是金鑰無效、模型名稱不正確、供應商額度不足，或自訂 API URL 不是相容的 Chat Completions endpoint。
 
 ## 推送至 GitHub
 
