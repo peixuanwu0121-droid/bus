@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>聯大智能班車查詢系統</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="min-h-screen bg-slate-100 text-slate-950">
+  <header class="site-header sticky top-0 z-30 bg-slate-950/95 text-white shadow-lg backdrop-blur">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
+      <a href="/" class="text-lg font-bold tracking-wide">聯大智能班車</a>
+      <nav aria-label="主要導覽" class="flex items-center gap-2 text-sm sm:gap-5">
+        <a class="rounded-lg px-2 py-2 text-slate-300 hover:bg-slate-800 hover:text-white" href="#search-section">查班車</a>
+        <a class="rounded-lg px-2 py-2 text-slate-300 hover:bg-slate-800 hover:text-white" href="#stops-title">站點地圖</a>
+        <a class="rounded-lg bg-blue-700 px-3 py-2 font-semibold text-white hover:bg-blue-600" href="#assistant-title">AI 助手</a>
+      </nav>
+    </div>
+  </header>
+  <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+    <section class="hero mb-8 grid items-center gap-8 rounded-3xl bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 px-6 py-8 text-white shadow-xl sm:px-10 sm:py-10 lg:grid-cols-[1.2fr_.8fr]">
+      <div class="relative z-10">
+        <p class="mb-3 inline-flex items-center gap-2 rounded-full border border-blue-300/20 bg-blue-400/10 px-3 py-1.5 text-xs font-semibold tracking-wide text-blue-200"><span class="h-1.5 w-1.5 rounded-full bg-blue-300"></span> 聯大校園與苗栗交通服務</p>
+        <h1 class="text-4xl font-extrabold tracking-tight sm:text-5xl">下一站，<span class="text-blue-300">安心抵達。</span></h1>
+        <p class="mt-4 max-w-xl text-base leading-7 text-slate-300">校車與 5815 班次整合查詢。先選你的出發地和目的地，路線方向、站牌提醒與發車時間一目了然。</p>
+        <a href="#search-section" class="mt-6 inline-flex items-center gap-2 rounded-xl bg-blue-500 px-5 py-3 font-bold text-white shadow-lg shadow-blue-950/40 transition hover:bg-blue-400">開始查班車 <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="hero-route relative hidden overflow-hidden rounded-2xl border border-white/10 bg-white/[.06] p-5 backdrop-blur-sm sm:block">
+        <div class="mb-5 flex items-center justify-between"><span class="text-xs font-semibold uppercase tracking-[.2em] text-blue-200">Campus Transit</span><span class="rounded-full border border-emerald-300/20 bg-emerald-300/10 px-2.5 py-1 text-xs text-emerald-200">路線資訊已整理</span></div>
+        <div class="flex items-center gap-4"><div class="route-rail flex flex-col items-center"><span class="h-3 w-3 rounded-full border-2 border-blue-300 bg-slate-900"></span><span class="my-1 h-10 w-px bg-gradient-to-b from-blue-300 to-blue-500"></span><span class="h-3 w-3 rounded-full bg-blue-400 ring-4 ring-blue-400/15"></span></div><div class="space-y-5"><div><p class="text-xs text-slate-400">FROM</p><p class="mt-1 font-semibold">八甲校區圓環</p></div><div><p class="text-xs text-slate-400">TO</p><p class="mt-1 font-semibold">二坪山・苗栗市區・高鐵</p></div></div></div>
+        <div class="mt-5 flex items-center justify-between border-t border-white/10 pt-4 text-xs text-slate-300"><span>校園接駁・延長專車・5815</span><span class="font-semibold text-blue-200">即刻查詢 →</span></div>
+      </div>
+    </section>
+
+    <section id="search-section" class="grid scroll-mt-6 gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(260px,.8fr)]">
+      <div class="premium-card rounded-2xl border border-slate-200 bg-white p-5 shadow-md sm:p-7">
+        <div class="mb-6 flex items-start justify-between gap-3"><div><p class="text-xs font-bold uppercase tracking-[.18em] text-blue-700">Plan your trip</p><h2 class="mt-1 text-2xl font-bold tracking-tight">班次搜尋</h2></div><span class="rounded-lg bg-slate-100 px-2.5 py-1.5 text-xs font-semibold text-slate-600">官方時刻表</span></div>
+        <form id="search-form" class="space-y-5">
+          <div class="grid gap-4 sm:grid-cols-2">
+            <label class="block text-sm font-semibold">出發地
+              <select id="from" class="mt-2 w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-base">
+                <option>八甲校區圓環</option><option>二坪山校區大門對面</option><option>苗栗火車站</option><option>高鐵苗栗站</option><option>彎瓦</option>
+              </select>
+            </label>
+            <label class="block text-sm font-semibold">目的地
+              <select id="to" required class="mt-2 w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-base">
+                <option value="">請選擇目的地</option>
+                <option>二坪山校區</option><option>南苗</option><option>苗栗火車站</option><option>高鐵苗栗站</option><option>彎瓦</option><option>八甲校區</option>
+              </select>
+            </label>
+          </div>
+          <label class="block text-sm font-semibold">搭乘日期情境
+            <select id="day-type" class="mt-2 w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-base">
+              <option value="class_day">上課日</option><option value="holiday">假日／國定假日</option><option value="makeup_workday">補班日</option><option value="return_day">收休日（依公告）</option>
+            </select>
+          </label>
+          <button class="w-full rounded-xl bg-blue-700 px-5 py-3.5 font-bold text-white hover:bg-blue-800 focus:outline-none focus:ring-4 focus:ring-blue-200 sm:w-auto" type="submit">查詢可用路線</button>
+        </form>
+      </div>
+      <aside class="quick-guide rounded-2xl border border-slate-200 bg-white p-5 shadow-md sm:p-6">
+        <div class="flex items-center gap-3"><div class="grid h-10 w-10 place-items-center rounded-xl bg-blue-50 text-lg text-blue-700">✦</div><div><p class="text-xs font-bold uppercase tracking-[.16em] text-blue-700">Ride smarter</p><h2 class="font-bold text-slate-900">搭車前快速確認</h2></div></div>
+        <ul class="mt-5 space-y-3 text-sm leading-6 text-slate-700">
+          <li><span class="guide-index">01</span><span><b>回二坪山</b>搭 5815「往彎瓦」。</span></li>
+          <li><span class="guide-index">02</span><span><b>往高鐵</b>先看上車站，八甲與二坪山路線不同。</span></li>
+          <li><span class="guide-index">03</span><span><b>去火車站</b>查延長專車，二坪山至大門對面候車。</span></li>
+          <li><span class="guide-index">04</span><span>校內站間不提供短程接駁。</span></li>
+        </ul>
+      </aside>
+    </section>
+
+    <section id="results-section" class="mt-8" aria-live="polite">
+      <div class="mb-4 flex items-end justify-between gap-3">
+        <div><p class="text-xs font-bold uppercase tracking-[.18em] text-blue-700">Recommended routes</p><h2 class="mt-1 text-2xl font-bold tracking-tight">為你整理的班次</h2></div>
+      </div>
+      <div id="results" class="grid gap-4 md:grid-cols-2">
+        <div class="rounded-2xl border border-dashed border-slate-300 bg-white p-6 text-slate-600">選擇目的地後，這裡會顯示適用路線和乘車提醒。</div>
+      </div>
+      <p class="mt-4 rounded-xl bg-slate-100 p-4 text-sm leading-6 text-slate-600">班次依 115 學年度第 1 學期校方時刻表與 5815 乘車資訊整理。本站沒有即時車輛位置；臨時異動請以聯大及苗栗客運公告為準。</p>
+    </section>
+
+    <section class="mt-10" aria-labelledby="stops-title">
+      <div class="section-heading mb-4"><p class="text-xs font-bold uppercase tracking-[.18em] text-blue-700">Stops & guidance</p><h2 id="stops-title" class="mt-1 text-2xl font-bold tracking-tight">站點地圖與搭車提醒</h2><p class="mt-2 text-sm text-slate-600">快速找到候車位置，搭車前先看方向與站點限制。</p></div>
+      <div class="grid gap-5 lg:grid-cols-[1.2fr_.8fr]">
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-md">
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-3"><p class="text-sm text-slate-600">選擇地點查看導引；地圖連結使用地名搜尋，實際站牌位置請現場確認。</p><button id="notify-button" class="rounded-lg border border-blue-700 px-3 py-2 text-sm font-semibold text-blue-800">開啟搭車提醒</button></div>
+          <label class="sr-only" for="stop-select">選擇搭車地點</label>
+          <select id="stop-select" class="mb-4 w-full rounded-xl border border-slate-300 bg-white px-3 py-3"></select>
+          <div id="stop-detail" class="rounded-xl bg-blue-50 p-4"></div>
+          <details class="mt-4 rounded-xl border border-slate-200 bg-white">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-slate-800">查看官方校園接駁與 5815 路線圖</summary>
+            <p class="px-4 pb-2 text-sm text-slate-600">路線示意圖協助辨認行經順序，不代表站牌精確地理位置。</p>
+            <a href="/images/campus-route-schematic.svg" target="_blank" rel="noopener noreferrer" aria-label="另開視窗檢視校園路線示意圖">
+              <img src="/images/campus-route-schematic.svg" alt="聯大校園接駁專車路線示意圖，延長專車連接火車站、南苗、地方法院、二坪山與八甲校區" class="h-auto max-h-[70vh] w-full rounded-b-xl border-t border-slate-200 object-contain">
+            </a>
+          </details>
+          <div id="stop-list" class="mt-4 grid gap-2 sm:grid-cols-2"></div>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-md">
+          <p class="text-sm font-semibold text-blue-700">我的搭車提醒</p><h3 class="mt-1 text-xl font-bold">出發前提醒</h3>
+          <p class="mt-2 text-sm leading-6 text-slate-600">設定個人出發提醒。通知依你選擇的時間計時，不代表車輛即時到站。</p>
+          <div class="mt-4 flex gap-2"><label class="sr-only" for="reminder-minutes">提醒分鐘數</label><select id="reminder-minutes" class="min-w-0 flex-1 rounded-xl border border-slate-300 px-3 py-2"><option value="5">5 分鐘後提醒</option><option value="10">10 分鐘後提醒</option><option value="15">15 分鐘後提醒</option><option value="30">30 分鐘後提醒</option></select><button id="set-reminder" class="rounded-xl bg-slate-900 px-4 py-2 font-semibold text-white">設定</button></div>
+          <p id="reminder-status" class="mt-3 text-sm text-slate-600" aria-live="polite">瀏覽器通知需先授權。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-10" aria-labelledby="assistant-title">
+      <div class="section-heading mb-4"><p class="text-xs font-bold uppercase tracking-[.18em] text-blue-700">Campus assistant</p><h2 id="assistant-title" class="mt-1 text-2xl font-bold tracking-tight">AI 校園公車問答助手</h2><p class="mt-2 text-sm text-slate-600">從選路線到認站牌，直接用你習慣的方式提問。</p></div>
+      <div class="assistant-card overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-md">
+        <div class="flex items-center gap-3 border-b border-slate-200 bg-slate-950 px-4 py-3 text-white sm:px-5"><div class="grid h-9 w-9 place-items-center rounded-xl bg-blue-500 font-bold">AI</div><div><p class="text-sm font-semibold">聯大交通小幫手</p><p id="assistant-status" class="text-xs text-slate-400">正在檢查問答服務…</p></div><span id="assistant-status-dot" class="ml-auto h-2 w-2 rounded-full bg-slate-500"></span></div>
+        <div id="chat-messages" class="min-h-40 space-y-3 bg-slate-50 p-4 sm:p-5" aria-live="polite"><div class="max-w-3xl rounded-2xl rounded-tl-sm border border-slate-200 bg-white p-4 text-sm leading-6 shadow-sm">你好！我可以協助辨認班車方向、站牌與日期規則。班次如有臨時異動，請再確認官方公告。</div></div>
+        <form id="chat-form" class="flex gap-2 border-t border-slate-200 p-3 sm:p-4"><label class="sr-only" for="chat-input">詢問班車問題</label><input id="chat-input" maxlength="1200" required placeholder="輸入你的班車問題…" class="min-w-0 flex-1 rounded-xl border border-slate-300 px-4 py-3"><button class="rounded-xl bg-blue-700 px-5 font-bold text-white hover:bg-blue-800">送出</button></form>
+      </div>
+    </section>
+
+
+  </main>
+  <footer class="mt-12 border-t border-slate-200 bg-white"><div class="mx-auto max-w-6xl px-4 py-5 text-sm text-slate-500 sm:px-6">聯大智能班車查詢系統 · 資料需依官方公告更新</div></footer>
+  <script src="/app.js" defer></script>
+</body>
+</html>
+
+
+
+
